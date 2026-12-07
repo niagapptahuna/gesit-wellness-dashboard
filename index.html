@@ -422,7 +422,6 @@ function perPerson(list) {
 function render() {
   const list = filtered(state.period);
   const people = perPerson(list);
-  const pLabel = state.period === 'all' ? 'semua periode' : PERIODS.find(p => p.id === state.period).label + ' ' + YEAR;
   const stat = c => {
     const ps = people.filter(p => p[c.key] > 0);
     return { total: ps.reduce((s, p) => s + p[c.key], 0), n: ps.length, entries: ps.reduce((s, p) => s + p[c.count], 0) };
@@ -439,7 +438,7 @@ function render() {
   <section class="boards">
     ${CATS.map(c => `
     <div class="card">
-      <div class="card-h"><h2><i class="chip" style="background:${c.color}"></i>Peringkat ${c.label}</h2><span class="hint">${c.unit} · ${esc(pLabel)}</span></div>
+      <div class="card-h"><h2><i class="chip" style="background:${c.color}"></i>Peringkat ${c.label}</h2><span class="hint">${c.unit}</span></div>
       <div class="card-b scroll" id="board-${c.id}"></div>
     </div>`).join('')}
   </section>
@@ -457,7 +456,7 @@ function render() {
   </section>
 
   <section class="card">
-    <div class="card-h"><h2>Per unit</h2><span class="hint">${esc(pLabel)}</span></div>
+    <div class="card-h"><h2>Per unit</h2></div>
     <div class="card-b scroll" id="unitTable"></div>
   </section>`;
 
